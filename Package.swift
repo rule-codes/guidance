@@ -33,7 +33,6 @@ let package = Package(
             name: "Guidance Tests",
             dependencies: [
                 .target(name: "Guidance"),
-                .product(name: "Predicate", package: "predicate"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "JSON", package: "json"),
             ]
