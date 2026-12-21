@@ -18,6 +18,7 @@ extension Guidance {
 extension Guidance.Answer {
     public init<Subject>(_ parts: [Guidance.Part<Subject>], subject: Subject, bound: Guidance.Bound) {
         var fitting: [Guidance.Fitting] = []
+        fitting.reserveCapacity(parts.count)
         var past = Cardinal.zero
         var bytes = Cardinal.zero
         for part in parts {
