@@ -42,3 +42,6 @@ extension Guidance.Condition {
         }
     }
 }
+
+extension Guidance.Condition: Swift.Equatable where Subject: Swift.Equatable {}
+extension Guidance.Condition: Swift.Hashable where Subject: Swift.Hashable {}
