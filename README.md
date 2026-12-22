@@ -1,6 +1,6 @@
 # guidance
 
-Use this package when you hold texts written for a reader, each fit for some subjects and not for others, and want to give one subject the texts that fit it. You state yes/no facts of the subject, give each text a condition over those facts, and get the fitting texts in your order, with the facts that made each one fit, within a size you set. Start from `Guidance.Answer.init(_:subject:bound:)`. For the yes/no test behind a fact, use `predicate` (`Predicate<T>`). For the JSON text of an answer, use `json` (`JSON`).
+Use this package when you hold texts written for a reader, each fit for some subjects and not for others, and want to give one subject the texts that fit it. You state yes/no facts of the subject, give each text a condition over those facts, and get the fitting texts in your order, with the facts that made each one fit, within a size you set. Start from `Guidance.Answer.init(_:subject:bound:)`. A rule is stated once as a `Guidance.Rule`: its message, its place in a list of rules and the examples that test its check come from that one value. For the yes/no test behind a fact, use `predicate` (`Predicate<T>`). For the JSON text of an answer, use `json` (`JSON`).
 
 Class: composition.
 
@@ -34,6 +34,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Guidance.Bound` (struct)
 - `Guidance.Fitting` (struct)
 - `Guidance.Answer` (struct)
+- `Guidance.Rule` (struct)
 
 ## Laws
 
@@ -47,3 +48,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - Two facts are equal when their names are.
 - The facts of a fitting part are the names of the facts that made its condition fit, each once, in the order in which the condition names them: each fact of `holds` that holds, every child of `all`, and only the children of `any` that fit. `not` and `always` add no fact.
 - The JSON form of an answer is an object with `parts` and `past`; each part is an object with `id`, `text` and `facts`. Reading that form back gives the same answer.
+- A rule's message is `[id]: found statement reason Fix: fix`, with the citation of its judgement after the id. What was found and another fix belong to one finding; the statement and the reason are the same in each.
+- A rule is shown before the work when nothing checks it, or when repairing it afterwards is expensive.
+- An example is a breach, passes, stands outside (the rule does not apply there), or is missed: a breach that the check does not see yet, with the reason.
+- The basis says what the reason rests on: a judgement, with its citation when it has one; a test, by name; a link; or unstated, when nobody has said. It is no part of the message, except a citation.
