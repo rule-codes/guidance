@@ -5,6 +5,7 @@ extension Guidance {
         public let reason: String?
         public let basis: Basis
         public let fix: String?
+        public let cases: [Case]
         public let check: Check
         public let examples: [Example]
         private let condition: @Sendable () -> Guidance.Condition<Subject>
@@ -15,6 +16,7 @@ extension Guidance {
             reason: String?,
             basis: Basis,
             fix: String?,
+            cases: [Case] = [],
             applies: @autoclosure @escaping @Sendable () -> Guidance.Condition<Subject>,
             check: Check,
             examples: [Example]
@@ -24,6 +26,7 @@ extension Guidance {
             self.reason = reason
             self.basis = basis
             self.fix = fix
+            self.cases = cases
             self.condition = applies
             self.check = check
             self.examples = examples
@@ -42,9 +45,18 @@ extension Guidance.Rule {
     }
 
     public func message(_ found: String? = nil, here: String? = nil, fix: String? = nil) -> String {
-        let source = if case .judgement(let citation?) = basis { " [\(citation)]" } else { "" }
         let repair = (fix ?? self.fix).map { "Fix: \($0)" }
         let body = [found, statement, reason, here, repair].compactMap(\.self).joined(separator: " ")
-        return "[\(id)]\(source): \(body)"
+        return "\(head(citing: nil)): \(body)"
+    }
+
+    public func message(case name: String, _ values: [String: String] = [:]) -> String {
+        guard let found = cases.first(where: { $0.name == name }) else { return message() }
+        return "\(head(citing: found.citations)): \(found.text(values))"
+    }
+
+    private func head(citing citations: [String]?) -> String {
+        let own = if case .judgement(let citation?) = basis { [citation] } else { [String]() }
+        return "[\(id)]" + (citations ?? own).map { " [\($0)]" }.joined()
     }
 }

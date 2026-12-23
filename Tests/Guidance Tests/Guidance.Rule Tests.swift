@@ -71,6 +71,30 @@ extension `Guidance Tests` {
         }
 
         @Test
+        func `a case has its own text and citations, and its gaps are filled`() {
+            let rule = Value(
+                "short name",
+                statement: "A name is short.",
+                reason: nil,
+                basis: .judgement("N1"),
+                fix: nil,
+                cases: [
+                    .init("long", "`‹name›` has ‹count› letters; `<T> { }` stays."),
+                    .init("acronym", citing: ["N1", "N2"], "`‹name›` is an acronym."),
+                    .init("bare", citing: [], "no name."),
+                ],
+                applies: .always,
+                check: .detector(sees: "a `let`", repair: .cheap),
+                examples: []
+            )
+            #expect(rule.message(case: "long", ["name": "abcdef", "count": "6"]) == "[short name] [N1]: `abcdef` has 6 letters; `<T> { }` stays.")
+            #expect(rule.message(case: "acronym", ["name": "‹x›"]) == "[short name] [N1] [N2]: `‹x›` is an acronym.")
+            #expect(rule.message(case: "bare") == "[short name]: no name.")
+            #expect(rule.message(case: "long", ["name": "abcdef"]) == "[short name] [N1]: `abcdef` has ‹count› letters; `<T> { }` stays.")
+            #expect(rule.message(case: "unknown") == rule.message())
+        }
+
+        @Test
         func `a rule is shown before the work when nothing checks it or its repair is expensive`() {
             #expect(Self.rule(.none(why: "taste")).isShownBefore)
             #expect(Self.rule(.detector(sees: "a `let`", repair: .expensive(why: "rows are written"))).isShownBefore)
