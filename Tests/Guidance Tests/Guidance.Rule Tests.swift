@@ -7,20 +7,28 @@ extension `Guidance Tests` {
         typealias Subject = `Guidance Tests`.Subject
         typealias Value = Guidance.Rule<Subject>
 
-        static func rule(_ check: Value.Check, basis: Value.Basis = .judgement(nil)) -> Value {
+        static let here = Subject(a: true, b: false, c: false)
+        static let elsewhere = Subject(a: false, b: false, c: false)
+
+        static func rule(
+            _ check: Value.Check,
+            basis: Value.Basis = .judgement(nil),
+            reason: String? = "A long one is not read.",
+            fix: String? = "cut it"
+        ) -> Value {
             Value(
                 "short name",
                 statement: "A name is short.",
-                reason: "A long one is not read.",
+                reason: reason,
                 basis: basis,
-                fix: "cut it",
+                fix: fix,
                 applies: .holds(`Guidance Tests`.a),
                 check: check,
                 examples: [
-                    .breach("long", at: "A.swift", "let abcdef = 1"),
-                    .passes("short", at: "A.swift", "let a = 1"),
-                    .outside("in a manifest", at: "Package.swift", "let package = 1"),
-                    .missed("in a comment", at: "A.swift", why: "comments are not read", "// abcdef"),
+                    .breach("long", at: Self.here, "let abcdef = 1"),
+                    .passes("short", at: Self.here, "let a = 1"),
+                    .outside("in a manifest", at: Self.elsewhere, "let package = 1"),
+                    .missed("in a comment", at: Self.here, why: "comments are not read", "// abcdef"),
                 ]
             )
         }
@@ -38,6 +46,22 @@ extension `Guidance Tests` {
                 rule.message("`abcdef` is long.", fix: "write `a`")
                     == "[short name] [N1]: `abcdef` is long. A name is short. A long one is not read. Fix: write `a`"
             )
+        }
+
+        @Test
+        func `what holds only for this place stands between the reason and the fix`() {
+            let rule = Self.rule(.detector(sees: "a `let`", repair: .cheap))
+            #expect(
+                rule.message(here: "`abcdef` has six letters.")
+                    == "[short name]: A name is short. A long one is not read. `abcdef` has six letters. Fix: cut it"
+            )
+        }
+
+        @Test
+        func `a rule that states no reason or no fix leaves them out of the message`() {
+            let rule = Self.rule(.detector(sees: "a `let`", repair: .cheap), reason: nil, fix: nil)
+            #expect(rule.message() == "[short name]: A name is short.")
+            #expect(rule.message(fix: "write `a`") == "[short name]: A name is short. Fix: write `a`")
         }
 
         @Test(arguments: [Value.Basis.judgement(nil), .test("a long name"), .link("https://swift.org"), .unstated])
@@ -70,6 +94,12 @@ extension `Guidance Tests` {
             let outcomes = Self.rule(.none(why: "taste")).examples.map(\.outcome)
             #expect(outcomes == [.breach(1), .passes, .outside, .missed(why: "comments are not read")])
             #expect(Self.rule(.none(why: "taste")).examples.map(\.isMissed) == [false, false, false, true])
+        }
+
+        @Test
+        func `an example stands where the rule applies, unless it stands outside`() {
+            let rule = Self.rule(.none(why: "taste"))
+            #expect(rule.examples.allSatisfy { rule.applies($0.place) == ($0.outcome != .outside) })
         }
     }
 }

@@ -48,7 +48,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - Two facts are equal when their names are.
 - The facts of a fitting part are the names of the facts that made its condition fit, each once, in the order in which the condition names them: each fact of `holds` that holds, every child of `all`, and only the children of `any` that fit. `not` and `always` add no fact.
 - The JSON form of an answer is an object with `parts` and `past`; each part is an object with `id`, `text` and `facts`. Reading that form back gives the same answer.
-- A rule's message is `[id]: found statement reason Fix: fix`, with the citation of its judgement after the id. What was found and another fix belong to one finding; the statement and the reason are the same in each.
+- A rule's message is `[id]: found statement reason here Fix: fix`, with the citation of its judgement after the id. What was found, what holds only here and another fix belong to one finding; the statement and the reason are the same in each. A reason or a fix that the rule does not state is left out.
 - A rule is shown before the work when nothing checks it, or when repairing it afterwards is expensive.
-- An example is a breach, passes, stands outside (the rule does not apply there), or is missed: a breach that the check does not see yet, with the reason.
+- An example names the subject it stands at, so the rule's condition is tested on it. An example is a breach, passes, stands outside (the rule does not apply there), or is missed: a breach that the check does not see yet, with the reason.
 - The basis says what the reason rests on: a judgement, with its citation when it has one; a test, by name; a link; or unstated, when nobody has said. It is no part of the message, except a citation.

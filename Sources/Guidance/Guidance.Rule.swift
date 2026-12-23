@@ -1,10 +1,10 @@
 extension Guidance {
-    public struct Rule<Subject>: Sendable {
+    public struct Rule<Subject: Hashable & Sendable>: Sendable {
         public let id: String
         public let statement: String
-        public let reason: String
+        public let reason: String?
         public let basis: Basis
-        public let fix: String
+        public let fix: String?
         public let check: Check
         public let examples: [Example]
         private let condition: @Sendable () -> Guidance.Condition<Subject>
@@ -12,9 +12,9 @@ extension Guidance {
         public init(
             _ id: String,
             statement: String,
-            reason: String,
+            reason: String?,
             basis: Basis,
-            fix: String,
+            fix: String?,
             applies: @autoclosure @escaping @Sendable () -> Guidance.Condition<Subject>,
             check: Check,
             examples: [Example]
@@ -41,9 +41,10 @@ extension Guidance.Rule {
         }
     }
 
-    public func message(_ found: String? = nil, fix: String? = nil) -> String {
+    public func message(_ found: String? = nil, here: String? = nil, fix: String? = nil) -> String {
         let source = if case .judgement(let citation?) = basis { " [\(citation)]" } else { "" }
-        let body = [found, statement, reason].compactMap(\.self).joined(separator: " ")
-        return "[\(id)]\(source): \(body) Fix: \(fix ?? self.fix)"
+        let repair = (fix ?? self.fix).map { "Fix: \($0)" }
+        let body = [found, statement, reason, here, repair].compactMap(\.self).joined(separator: " ")
+        return "[\(id)]\(source): \(body)"
     }
 }
