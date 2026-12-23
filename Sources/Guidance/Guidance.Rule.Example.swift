@@ -1,3 +1,5 @@
+public import Cardinal
+
 extension Guidance.Rule {
     public struct Example: Hashable, Sendable {
         public let name: String
@@ -12,7 +14,7 @@ extension Guidance.Rule.Example {
         if case .missed = outcome { true } else { false }
     }
 
-    public static func breach(_ name: String, at place: Subject, count: Int = 1, _ source: String) -> Self {
+    public static func breach(_ name: String, at place: Subject, count: Cardinal = 1, _ source: String) -> Self {
         Self(name: name, place: place, source: source, outcome: .breach(count))
     }
 
