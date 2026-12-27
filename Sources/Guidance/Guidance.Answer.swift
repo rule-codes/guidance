@@ -20,20 +20,21 @@ extension Guidance.Answer {
         var fitting: [Guidance.Fitting] = []
         fitting.reserveCapacity(parts.count)
         var past = Cardinal.zero
-        var bytes = Cardinal.zero
+        var room = bound.bytes
         for part in parts {
             guard let facts = part.condition.reasons(subject) else { continue }
             guard past == .zero else {
-                past += .one
+                past = past.add.saturating(.one)
                 continue
             }
             let text = part.read()
             let size = Cardinal(UInt(text.utf8.count))
-            guard bytes + size <= bound.bytes else {
-                past += .one
+            do throws(Cardinal.Error) {
+                room = try room.subtract.exact(size)
+            } catch {
+                past = past.add.saturating(.one)
                 continue
             }
-            bytes += size
             fitting.append(Guidance.Fitting(id: part.id, text: text, facts: facts))
         }
         self.init(parts: fitting, past: past)

@@ -58,6 +58,13 @@ extension `Guidance Tests` {
         }
 
         @Test
+        func `the largest bound holds every part`() {
+            let answer = Guidance.Answer(Self.parts, subject: Self.subject, bound: Guidance.Bound(bytes: .max))
+            #expect(answer.parts.map(\.id) == ["one", "three", "four"])
+            #expect(answer.past == 0)
+        }
+
+        @Test
         func `a text is read only when its part fits within the bound`() {
             var read: [String] = []
             let parts = ["one", "two", "three"].map { id in

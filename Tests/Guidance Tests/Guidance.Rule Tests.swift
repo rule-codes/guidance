@@ -95,6 +95,17 @@ extension `Guidance Tests` {
         }
 
         @Test
+        func `a mark without its pair is no gap`() {
+            func text(_ text: String) -> String { Value.Case("case", text).text(["a": "1", "": "0"]) }
+            #expect(text("").isEmpty)
+            #expect(text("› ‹a› ›") == "› 1 ›")
+            #expect(text("‹a›‹a") == "1‹a")
+            #expect(text("‹a›‹") == "1‹")
+            #expect(text("‹›‹a›") == "01")
+            #expect(text("‹b ‹a›") == "‹b ‹a›")
+        }
+
+        @Test
         func `a rule is shown before the work when nothing checks it or its repair is expensive`() {
             #expect(Self.rule(.none(why: "taste")).isShownBefore)
             #expect(Self.rule(.detector(sees: "a `let`", repair: .expensive(why: "rows are written"))).isShownBefore)

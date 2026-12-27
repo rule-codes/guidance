@@ -16,10 +16,12 @@ extension Guidance.Rule.Case {
     public func text(_ values: [String: String]) -> String {
         var filled = ""
         var rest = text[...]
-        while let open = rest.firstIndex(of: "‹"), let close = rest[open...].firstIndex(of: "›") {
-            let gap = String(rest[rest.index(after: open)..<close])
+        while let open = rest.firstIndex(of: "‹") {
+            let inside = rest[open...].dropFirst()
+            guard let close = inside.firstIndex(of: "›") else { break }
+            let gap = String(inside[..<close])
             filled += rest[..<open] + (values[gap] ?? "‹\(gap)›")
-            rest = rest[rest.index(after: close)...]
+            rest = inside[close...].dropFirst()
         }
         return filled + rest
     }
