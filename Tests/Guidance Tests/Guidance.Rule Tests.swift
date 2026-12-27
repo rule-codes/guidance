@@ -108,6 +108,7 @@ extension `Guidance Tests` {
         @Test
         func `a rule is shown before the work when nothing checks it or its repair is expensive`() {
             #expect(Self.rule(.none(why: "taste")).isShownBefore)
+            #expect(Self.rule(.wanted(issue: "rule-codes/Issues#372")).isShownBefore)
             #expect(Self.rule(.detector(sees: "a `let`", repair: .expensive(why: "rows are written"))).isShownBefore)
             #expect(!Self.rule(.detector(sees: "a `let`", repair: .cheap)).isShownBefore)
         }
@@ -116,6 +117,7 @@ extension `Guidance Tests` {
         func `only a detector says what it sees`() {
             #expect(Value.Check.detector(sees: "a `let`", repair: .cheap).sees == "a `let`")
             #expect(Value.Check.none(why: "taste").sees == nil)
+            #expect(Value.Check.wanted(issue: "rule-codes/Issues#372").sees == nil)
         }
 
         @Test

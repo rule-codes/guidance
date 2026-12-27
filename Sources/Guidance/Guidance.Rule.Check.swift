@@ -2,6 +2,7 @@ extension Guidance.Rule {
     public enum Check: Hashable, Sendable {
         case detector(sees: String, repair: Repair)
         case none(why: String)
+        case wanted(issue: String)
     }
 }
 

@@ -39,7 +39,7 @@ extension Guidance.Rule {
 
     public var isShownBefore: Bool {
         switch check {
-        case .none, .detector(_, repair: .expensive): true
+        case .none, .wanted, .detector(_, repair: .expensive): true
         case .detector(_, repair: .cheap): false
         }
     }
