@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "Guidance", targets: ["Guidance"])
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/logic", branch: "main"),
         .package(url: "https://github.com/rule-codes/predicate", branch: "main"),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["Macros"]),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
@@ -23,6 +24,7 @@ let package = Package(
         .target(
             name: "Guidance",
             dependencies: [
+                .product(name: "Logic", package: "logic"),
                 .product(name: "Predicate", package: "predicate"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "JSON", package: "json"),

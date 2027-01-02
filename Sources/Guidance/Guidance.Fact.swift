@@ -15,15 +15,3 @@ extension Guidance.Fact {
         test(subject)
     }
 }
-
-extension Guidance.Fact: Equatable {
-    public static func == (lhs: Self, rhs: Self) -> Bool {
-        lhs.name == rhs.name
-    }
-}
-
-extension Guidance.Fact: Hashable {
-    public func hash(into hasher: inout Hasher) {
-        hasher.combine(name)
-    }
-}

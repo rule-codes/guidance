@@ -14,10 +14,10 @@ extension `Guidance Tests` {
 
         static var parts: [Part] {
             [
-                Part("one", condition: .holds(`Guidance Tests`.a), text: "One.\n"),
-                Part("two", condition: .holds(`Guidance Tests`.b), text: "Two.\n"),
+                Part("one", condition: .atom(`Guidance Tests`.a), text: "One.\n"),
+                Part("two", condition: .atom(`Guidance Tests`.b), text: "Two.\n"),
                 Part("three", condition: .always, text: "Three.\n"),
-                Part("four", condition: .any([.holds(`Guidance Tests`.b), .holds(`Guidance Tests`.c)]), text: "Four.\n"),
+                Part("four", condition: .any([.atom(`Guidance Tests`.b), .atom(`Guidance Tests`.c)]), text: "Four.\n"),
             ]
         }
 
