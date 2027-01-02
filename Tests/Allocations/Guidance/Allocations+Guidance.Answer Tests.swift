@@ -5,7 +5,7 @@
     import Testing
 
     extension Allocations {
-        static let bound = Guidance.Bound(bytes: Cardinal(UInt(1_024)))
+        static let bound = Guidance.Bound(bytes: Cardinal(1_024))
 
         @inline(never)
         static func parts() -> [Guidance.Part<Swift.Int>] {
